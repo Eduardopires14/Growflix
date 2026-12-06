@@ -1,4 +1,100 @@
-div {
-  background-color: blue;
-  height: 200px;
+/* Base escura exclusiva da página inicial. */
+.pagina-inicial {
+  min-height: 100vh;
+  background-color: #000;
+}
+
+/* Cabeçalho e marca ficam sobre a imagem de abertura. */
+.cabecalho {
+  z-index: 1;
+}
+
+.logotipo {
+  display: block;
+  width: 135px;
+  max-width: 45vw;
+  height: auto;
+}
+
+/* A camada gradiente escurece a imagem sem alterar o arquivo original. */
+.secao-destaque {
+  min-height: 85vh;
+  padding-top: 4rem;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    url("../assets/images/banner-initial.png");
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Limita a largura do texto para manter sua leitura em telas grandes. */
+.conteudo-destaque {
+  max-width: 1500px;
+}
+
+/* Define o tamanho responsivo do título principal. */
+.titulo-destaque {
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  line-height: 1.25;
+}
+
+/* Amplia levemente o título em desktop e mantém sua quebra em duas linhas. */
+@media (min-width: 1200px) {
+  .titulo-destaque {
+    font-size: clamp(2.5rem, 5.2vw, 6.25rem);
+  }
+}
+
+/* Textos de apoio mantêm hierarquia abaixo do título principal. */
+.subtitulo-destaque {
+  font-size: clamp(1.5rem, 2.25vw, 2rem);
+}
+
+/* Chamada curta que introduz o link de acesso. */
+.texto-chamada {
+  font-size: 1.5rem;
+}
+
+/* O link recebe aparência de botão usando a classe base do Bootstrap. */
+.botao-acesso {
+  padding: 1.4rem 2.4rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: #e50914;
+  color: #fff;
+  font-size: 1.75rem;
+}
+
+.botao-acesso:hover,
+.botao-acesso:focus-visible {
+  background-color: #c40812;
+  color: #fff;
+}
+
+/* Contorno visível indica o foco quando o link é acessado pelo teclado. */
+.botao-acesso:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Ajusta a altura, a tipografia e o botão para telas menores. */
+@media (max-width: 767.98px) {
+  .secao-destaque {
+    min-height: 100vh;
+    padding-top: 0;
+  }
+
+  .titulo-destaque {
+    line-height: 1.15;
+  }
+
+  .texto-chamada {
+    font-size: 1.25rem;
+  }
+
+  .botao-acesso {
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+  }
 }

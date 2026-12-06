@@ -37,6 +37,22 @@ Desenvolver o Growflix, reproduzindo fielmente o layout de referência da Growde
 - Não realizar alterações fora do escopo da tarefa autorizada.
 - Não modificar os arquivos originais da biblioteca Bootstrap.
 
+## Convenções de legibilidade e nomenclatura
+
+- Utilizar nomes intuitivos e descritivos em português para classes CSS personalizadas, IDs HTML, variáveis e funções JavaScript.
+- Utilizar kebab-case para classes CSS e IDs HTML.
+- Utilizar camelCase para variáveis e funções JavaScript.
+- Utilizar UPPER_SNAKE_CASE para constantes fixas, quando apropriado.
+- Não utilizar acentos ou caracteres especiais nos identificadores.
+- Preservar os nomes originais das classes Bootstrap, APIs nativas e propriedades exigidas pelo enunciado do projeto.
+- Escrever comentários em português, com finalidade didática.
+- Organizar o CSS em blocos identificados por comentários.
+- Comentar as principais seções do HTML.
+- Explicar decisões técnicas e trechos de código cuja finalidade não seja imediatamente evidente.
+- Evitar comentários redundantes, excessivos ou que apenas repitam literalmente o código.
+- Priorizar a legibilidade, simplicidade e compreensão por um desenvolvedor iniciante.
+- Manter os comentários atualizados sempre que o código for modificado.
+
 ## Metodologia de trabalho
 
 - Trabalhar em pequenas etapas.
@@ -56,4 +72,8 @@ Sou estudante do primeiro módulo de Desenvolvimento Web Fullstack Assistido com
 
 [https://growflix.vercel.app/](https://growflix.vercel.app/)
 
-A análise visual está pendente, pois a ferramenta de navegação não conseguiu acessar o site. Serão fornecidas capturas de tela para orientar a reprodução do layout.
+As capturas do layout estão disponíveis em `docs/referencias/`.
+
+Utilizar essas imagens para orientar a implementação e a comparação visual em cada etapa.
+
+Se alguma informação necessária não estiver disponível nas capturas, solicitar confirmação ao desenvolvedor antes de implementar.
