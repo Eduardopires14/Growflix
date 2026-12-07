@@ -161,8 +161,7 @@
   margin-bottom: 0.25rem;
 }
 
-.secao-faq .botao-pergunta,
-.secao-faq .botao-pergunta:not(.collapsed) {
+.secao-faq .botao-pergunta {
   align-items: center;
   padding: 1.25rem;
   background-color: #303030;
@@ -172,7 +171,7 @@
   text-align: left;
 }
 
-/* Mantem o SVG nos dois estados e impede sua compressao ou rotacao. */
+/* Mantém o SVG nos dois estados e impede sua compressão ou rotação. */
 .secao-faq .botao-pergunta::after {
   flex-shrink: 0;
   width: 26px;
@@ -186,7 +185,6 @@
 }
 
 .secao-faq .botao-pergunta:not(.collapsed)::after {
-  background-image: url("../assets/images/add.svg");
   transform: none;
 }
 
