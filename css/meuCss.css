@@ -78,6 +78,54 @@
   outline-offset: 3px;
 }
 
+/* Seções de benefícios compartilham borda, tipografia e limites de imagem. */
+.secao-beneficio {
+  border-bottom: 1px solid #505866;
+}
+
+/* A borda superior marca a transição do destaque para o primeiro benefício. */
+.secao-beneficio-primeira {
+  border-top: 1px solid #505866;
+}
+
+.texto-beneficio {
+  max-width: 24rem;
+}
+
+.titulo-beneficio {
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.descricao-beneficio {
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.imagem-beneficio {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+/* Ajusta o conteúdo e as imagens em desktop sem limitar telas menores. */
+@media (min-width: 992px) {
+  .imagem-beneficio {
+    max-width: 360px;
+  }
+
+  .texto-beneficio-tv .descricao-beneficio {
+    max-width: 18rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .conteudo-beneficios {
+    max-width: 960px;
+  }
+}
+
 /* Ajusta a altura, a tipografia e o botão para telas menores. */
 @media (max-width: 767.98px) {
   .secao-destaque {
