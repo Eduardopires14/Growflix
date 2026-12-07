@@ -78,6 +78,19 @@
   outline-offset: 3px;
 }
 
+/* Estado normal transparente; as interações reutilizam o visual vermelho. */
+.botao-acesso-final {
+  background-color: transparent;
+  color: #0d6efd;
+}
+
+.botao-acesso-final:hover,
+.botao-acesso-final:focus-visible,
+.botao-acesso-final:active {
+  background-color: #c40812;
+  color: #fff;
+}
+
 /* Seções de benefícios compartilham borda, tipografia e limites de imagem. */
 .secao-beneficio {
   border-bottom: 1px solid #505866;
@@ -185,6 +198,43 @@
   background-color: #fff;
   color: #212529;
   line-height: 1.5;
+}
+
+/* A borda inferior separa a chamada final do rodapé sem duplicação. */
+.secao-chamada-final {
+  border-bottom: 1px solid #505866;
+}
+
+/* Rodapé: textos discretos com contraste suficiente sobre o fundo preto. */
+.rodape {
+  color: #718096;
+  font-size: 0.875rem;
+}
+
+.contato-rodape,
+.identificacao-rodape {
+  color: inherit;
+}
+
+.lista-rodape {
+  line-height: 1.5;
+}
+
+.lista-rodape li:not(:last-child) {
+  margin-bottom: 0.75rem;
+}
+
+/* O span limita o sublinhado ao texto; ele continua sem ação ou cursor especial. */
+.item-rodape {
+  cursor: default;
+}
+
+.item-rodape:hover {
+  text-decoration: underline;
+}
+
+.identificacao-rodape {
+  padding-top: 0.5rem;
 }
 
 /* Ajusta a altura, a tipografia e o botão para telas menores. */
