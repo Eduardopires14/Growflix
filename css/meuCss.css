@@ -258,3 +258,40 @@
   height: 30px;
   object-fit: contain;
 }
+
+/* Imagem oficial e alturas de referência do banner para telas desktop. */
+.pagina-home .cabecalho-home {
+  min-height: 720px;
+  background-image: url("../assets/images/growcast-01.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.pagina-home .conteudo-banner-home {
+  min-height: 680px;
+}
+
+/* Ajusta a altura do tablet e deixa o Flexbox distribuir o espaço restante. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .pagina-home .cabecalho-home {
+    min-height: 85vh;
+  }
+
+  .pagina-home .conteudo-banner-home {
+    min-height: 0;
+  }
+}
+
+/* Adapta a altura e desloca o enquadramento para mostrar o entrevistado. */
+@media (max-width: 767.98px) {
+  .pagina-home .cabecalho-home {
+    min-height: 85vh;
+    min-height: 85svh;
+    background-position: 20% top;
+  }
+
+  .pagina-home .conteudo-banner-home {
+    min-height: 0;
+  }
+}
