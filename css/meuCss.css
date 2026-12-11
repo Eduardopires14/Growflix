@@ -250,3 +250,11 @@
     font-size: 1.5rem;
   }
 }
+
+/* Mantém o logotipo no tamanho de referência sem deformar o SVG. */
+.pagina-home .logotipo-home {
+  display: block;
+  width: 120px;
+  height: 30px;
+  object-fit: contain;
+}
