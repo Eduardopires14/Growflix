@@ -295,3 +295,18 @@
     min-height: 0;
   }
 }
+
+/* O catálogo ocupa a página inteira e recebe uma única divisória inferior. */
+.pagina-home .catalogo-home {
+  border-bottom: 3px solid #515c6f;
+}
+
+.pagina-home .link-categoria {
+  color: #fff;
+  text-decoration: none;
+}
+
+.pagina-home .link-categoria:hover,
+.pagina-home .link-categoria:focus-visible {
+  color: #ff8534;
+}
