@@ -159,27 +159,248 @@ const VIDEOS = [
   },
 ];
 
-/* Cria um card com a miniatura e os dados acessíveis do vídeo. */
-function criarCartaoVideo(video) {
+/* Atualiza a classe visual e o estado acessível do painel de detalhes. */
+function atualizarDetalhesVideo(cartaoVideo) {
+  const botaoMiniatura = cartaoVideo.querySelector(".botao-miniatura-video");
+  const painelDetalhes = cartaoVideo.querySelector(".detalhes-cartao-video");
+  const deveExibirDetalhes =
+    cartaoVideo.classList.contains("cartao-video--hover") ||
+    cartaoVideo.classList.contains("cartao-video--foco") ||
+    cartaoVideo.classList.contains("cartao-video--aberto");
+
+  if (deveExibirDetalhes) {
+    cartaoVideo.classList.remove("cartao-video--fechando");
+  }
+
+  cartaoVideo.classList.toggle(
+    "cartao-video--detalhes-visiveis",
+    deveExibirDetalhes,
+  );
+  botaoMiniatura.setAttribute("aria-expanded", String(deveExibirDetalhes));
+  painelDetalhes.setAttribute("aria-hidden", String(!deveExibirDetalhes));
+  painelDetalhes.inert = !deveExibirDetalhes;
+}
+
+/* Mantém o card sobre os vizinhos apenas durante o retorno animado do mouse. */
+function iniciarRetornoEmpilhamentoVideo(cartaoVideo) {
+  const podeAnimarRetorno = window.matchMedia(
+    "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  ).matches;
+
+  if (podeAnimarRetorno) {
+    cartaoVideo.classList.add("cartao-video--fechando");
+  }
+}
+
+/* Cria o card inteiro usando elementos do DOM, sem montar HTML como texto. */
+function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
   const artigoVideo = document.createElement("article");
   artigoVideo.classList.add("col");
 
-  const proporcaoMiniatura = document.createElement("div");
-  proporcaoMiniatura.classList.add("ratio", "ratio-16x9");
+  const cartaoVideo = document.createElement("div");
+  cartaoVideo.classList.add("cartao-video");
+  if (ultimaLinha) {
+    cartaoVideo.classList.add("cartao-video--ultima-linha");
+  }
+  if (linhaIncompleta) {
+    cartaoVideo.classList.add("cartao-video--linha-incompleta");
+  }
+
+  const idPainel = `detalhes-video-${video.category}-${indiceVideo + 1}`;
+  const botaoMiniatura = document.createElement("button");
+  botaoMiniatura.classList.add("botao-miniatura-video");
+  botaoMiniatura.type = "button";
+  botaoMiniatura.setAttribute(
+    "aria-label",
+    `Mostrar ou ocultar detalhes do vídeo: ${video.title}`,
+  );
+  botaoMiniatura.setAttribute("aria-expanded", "false");
+  botaoMiniatura.setAttribute("aria-controls", idPainel);
+
+  const proporcaoMiniatura = document.createElement("span");
+  proporcaoMiniatura.classList.add("ratio", "ratio-16x9", "d-block");
 
   const imagemVideo = document.createElement("img");
   imagemVideo.classList.add("img-fluid", "object-fit-cover");
   imagemVideo.src = video.img;
-  imagemVideo.alt = video.title;
+  imagemVideo.alt = "";
   imagemVideo.loading = "lazy";
 
   proporcaoMiniatura.appendChild(imagemVideo);
-  artigoVideo.appendChild(proporcaoMiniatura);
+  botaoMiniatura.appendChild(proporcaoMiniatura);
+
+  const painelDetalhes = document.createElement("div");
+  painelDetalhes.classList.add("detalhes-cartao-video");
+  painelDetalhes.id = idPainel;
+  painelDetalhes.setAttribute("aria-hidden", "true");
+  painelDetalhes.inert = true;
+
+  const conteudoDetalhes = document.createElement("div");
+  conteudoDetalhes.classList.add("conteudo-detalhes-video");
+
+  const botaoReproducao = document.createElement("button");
+  botaoReproducao.classList.add("botao-reproducao-video");
+  botaoReproducao.type = "button";
+  botaoReproducao.disabled = true;
+  botaoReproducao.setAttribute(
+    "aria-label",
+    `Reproduzir vídeo: ${video.title}`,
+  );
+
+  const iconeReproducao = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg",
+  );
+  iconeReproducao.setAttribute("viewBox", "0 0 16 16");
+  iconeReproducao.setAttribute("aria-hidden", "true");
+  iconeReproducao.setAttribute("focusable", "false");
+
+  const formaReproducao = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "path",
+  );
+  formaReproducao.setAttribute("d", "M4 2.5v11l9-5.5-9-5.5z");
+  formaReproducao.setAttribute("fill", "currentColor");
+  iconeReproducao.appendChild(formaReproducao);
+
+  const tituloVideo = document.createElement("span");
+  tituloVideo.classList.add("titulo-cartao-video");
+  tituloVideo.textContent = video.title;
+
+  botaoReproducao.appendChild(iconeReproducao);
+  botaoReproducao.appendChild(tituloVideo);
+  conteudoDetalhes.appendChild(botaoReproducao);
+  painelDetalhes.appendChild(conteudoDetalhes);
+
+  cartaoVideo.appendChild(botaoMiniatura);
+  cartaoVideo.appendChild(painelDetalhes);
+  artigoVideo.appendChild(cartaoVideo);
+
+  botaoMiniatura.addEventListener("pointerdown", (evento) => {
+    if (evento.pointerType === "touch") {
+      cartaoVideo.classList.remove(
+        "cartao-video--hover",
+        "cartao-video--foco",
+        "cartao-video--fechando",
+      );
+      cartaoVideo.classList.add("cartao-video--toque");
+      atualizarDetalhesVideo(cartaoVideo);
+    } else if (evento.pointerType === "mouse") {
+      if (cartaoVideo.classList.contains("cartao-video--toque")) {
+        cartaoVideo.classList.remove(
+          "cartao-video--toque",
+          "cartao-video--aberto",
+        );
+        atualizarDetalhesVideo(cartaoVideo);
+      }
+    }
+  });
+
+  botaoMiniatura.addEventListener("click", (evento) => {
+    const cliqueDeTeclado = evento.detail === 0 && evento.pointerType !== "touch";
+    const cliqueDeToque =
+      !cliqueDeTeclado &&
+      (evento.pointerType === "touch" ||
+        cartaoVideo.classList.contains("cartao-video--toque"));
+
+    if (
+      evento.pointerType === "mouse" ||
+      (!cliqueDeTeclado && !cliqueDeToque)
+    ) {
+      return;
+    }
+
+    const detalhesEstaoVisiveis = cartaoVideo.classList.contains(
+      "cartao-video--detalhes-visiveis",
+    );
+    const estavaEmHover = cartaoVideo.classList.contains("cartao-video--hover");
+
+    if (cliqueDeToque) {
+      cartaoVideo.classList.add("cartao-video--toque");
+      cartaoVideo.classList.remove("cartao-video--hover", "cartao-video--foco");
+      atualizarDetalhesVideo(cartaoVideo);
+    } else if (cliqueDeTeclado) {
+      cartaoVideo.classList.remove(
+        "cartao-video--toque",
+        "cartao-video--hover",
+        "cartao-video--foco",
+      );
+    }
+
+    cartaoVideo.classList.toggle(
+      "cartao-video--aberto",
+      !detalhesEstaoVisiveis,
+    );
+    if (
+      cliqueDeTeclado &&
+      estavaEmHover &&
+      !cartaoVideo.classList.contains("cartao-video--aberto")
+    ) {
+      iniciarRetornoEmpilhamentoVideo(cartaoVideo);
+    }
+    atualizarDetalhesVideo(cartaoVideo);
+  });
+
+  // Retira a camada temporária quando termina o retorno da miniatura.
+  botaoMiniatura.addEventListener("transitionend", (evento) => {
+    if (
+      evento.propertyName === "transform" &&
+      !cartaoVideo.classList.contains("cartao-video--detalhes-visiveis")
+    ) {
+      cartaoVideo.classList.remove("cartao-video--fechando");
+    }
+  });
+
+  cartaoVideo.addEventListener("pointerenter", (evento) => {
+    if (evento.pointerType === "mouse") {
+      if (cartaoVideo.classList.contains("cartao-video--toque")) {
+        cartaoVideo.classList.remove(
+          "cartao-video--toque",
+          "cartao-video--aberto",
+        );
+      }
+      cartaoVideo.classList.remove("cartao-video--fechando");
+      cartaoVideo.classList.add("cartao-video--hover");
+      atualizarDetalhesVideo(cartaoVideo);
+    }
+  });
+
+  cartaoVideo.addEventListener("pointerleave", (evento) => {
+    if (evento.pointerType === "mouse") {
+      cartaoVideo.classList.remove("cartao-video--hover");
+      if (
+        !cartaoVideo.classList.contains("cartao-video--foco") &&
+        !cartaoVideo.classList.contains("cartao-video--aberto") &&
+        !cartaoVideo.classList.contains("cartao-video--toque")
+      ) {
+        iniciarRetornoEmpilhamentoVideo(cartaoVideo);
+      }
+      atualizarDetalhesVideo(cartaoVideo);
+    }
+  });
+
+  cartaoVideo.addEventListener("focusin", (evento) => {
+    if (evento.target.matches(":focus-visible")) {
+      cartaoVideo.classList.remove("cartao-video--toque");
+      cartaoVideo.classList.add("cartao-video--foco");
+      atualizarDetalhesVideo(cartaoVideo);
+    }
+  });
+
+  cartaoVideo.addEventListener("focusout", (evento) => {
+    if (!cartaoVideo.contains(evento.relatedTarget)) {
+      cartaoVideo.classList.remove("cartao-video--foco");
+      if (!cartaoVideo.classList.contains("cartao-video--toque")) {
+        cartaoVideo.classList.remove("cartao-video--aberto");
+      }
+      atualizarDetalhesVideo(cartaoVideo);
+    }
+  });
 
   return artigoVideo;
 }
 
-/* Preenche cada categoria apenas com os vídeos que lhe pertencem. */
+/* Insere cada vídeo no contêiner que informa sua categoria. */
 function renderizarVideos() {
   const contentoresCategoria = document.querySelectorAll(
     ".pagina-home [data-categoria]",
@@ -190,12 +411,20 @@ function renderizarVideos() {
     const videosDaCategoria = VIDEOS.filter(
       (video) => video.category === categoriaAtual,
     );
+    const indiceInicioUltimaLinha =
+      Math.floor((videosDaCategoria.length - 1) / 4) * 4;
+    const ultimaLinhaIncompleta = videosDaCategoria.length % 4 !== 0;
 
-    videosDaCategoria.forEach((video) => {
-      contentorCategoria.appendChild(criarCartaoVideo(video));
+    videosDaCategoria.forEach((video, indiceVideo) => {
+      const ultimaLinha = indiceVideo >= indiceInicioUltimaLinha;
+      const linhaIncompleta = ultimaLinha && ultimaLinhaIncompleta;
+
+      contentorCategoria.appendChild(
+        criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta),
+      );
     });
   });
 }
 
-/* A página inicial não possui contentores de categorias; nesse caso, nada é inserido. */
+/* Na index.html não existem contêineres do catálogo, então nada é inserido. */
 renderizarVideos();

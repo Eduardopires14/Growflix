@@ -310,3 +310,267 @@
 .pagina-home .link-categoria:focus-visible {
   color: #ff8534;
 }
+
+/* Espaçamento do catálogo: amplia os gutters no desktop sem alterar o Grid. */
+.pagina-home [data-categoria] {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+
+@media (min-width: 768px) {
+  .pagina-home [data-categoria] {
+    --bs-gutter-x: 1.625rem;
+    --bs-gutter-y: 3.5rem;
+  }
+}
+
+/* Reserva espaço para a ampliação sem aproximar a miniatura do título. */
+.pagina-home .titulo-categoria {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .pagina-home .titulo-categoria {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Card: mantém a miniatura em 16:9 e fornece uma base para os detalhes. */
+.pagina-home .cartao-video {
+  position: relative;
+  z-index: 0;
+}
+
+.pagina-home .botao-miniatura-video {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.pagina-home .botao-miniatura-video:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.pagina-home .botao-miniatura-video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* O painel é colapsável sem altura fixa e fica abaixo da miniatura. */
+.pagina-home .detalhes-cartao-video {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  margin-left: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 500ms ease-out,
+    opacity 500ms ease-out,
+    width 500ms ease-out,
+    margin-left 500ms ease-out,
+    visibility 0s linear 500ms;
+}
+
+.pagina-home .cartao-video--detalhes-visiveis .detalhes-cartao-video {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    grid-template-rows 500ms ease-out,
+    opacity 500ms ease-out,
+    width 500ms ease-out,
+    margin-left 500ms ease-out,
+    visibility 0s;
+}
+
+.pagina-home .conteudo-detalhes-video {
+  min-height: 0;
+  overflow: hidden;
+  background-color: #000;
+  color: #fff;
+}
+
+.pagina-home .botao-reproducao-video {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.pagina-home .botao-reproducao-video:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.pagina-home .botao-reproducao-video svg {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.35rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.pagina-home .titulo-cartao-video {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+/* O mouse amplia os cards intermediários sem alterar a altura das linhas. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .pagina-home .botao-reproducao-video {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .pagina-home .botao-reproducao-video svg {
+    flex-basis: 45px;
+    width: 45px;
+    height: 45px;
+    padding: 0.5rem;
+  }
+
+  /* O card que está retornando fica abaixo de um card recém-ativado. */
+  .pagina-home .cartao-video--fechando {
+    z-index: 1;
+  }
+
+  .pagina-home .cartao-video--hover,
+  .pagina-home .cartao-video--foco,
+  .pagina-home .cartao-video--aberto {
+    z-index: 2;
+  }
+
+  .pagina-home .botao-miniatura-video {
+    transition: transform 500ms ease-out;
+    transform-origin: center bottom;
+  }
+
+  .pagina-home .cartao-video--hover .botao-miniatura-video {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.15);
+  }
+
+  .pagina-home .cartao-video:not(.cartao-video--ultima-linha) .detalhes-cartao-video {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2;
+  }
+
+  .pagina-home .cartao-video--ultima-linha .detalhes-cartao-video {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  .pagina-home .cartao-video--hover .detalhes-cartao-video {
+    width: 115%;
+    margin-left: -7.5%;
+  }
+
+  /* Os extremos usam a borda da grade como origem para evitar rolagem horizontal. */
+  .pagina-home [data-categoria] > .col:nth-child(4n + 1) .botao-miniatura-video {
+    transform-origin: left bottom;
+  }
+
+  .pagina-home [data-categoria] > .col:nth-child(4n + 1) .cartao-video--hover .detalhes-cartao-video {
+    width: 115%;
+    margin-left: 0;
+  }
+
+  .pagina-home [data-categoria] > .col:nth-child(4n) .botao-miniatura-video {
+    transform-origin: right bottom;
+  }
+
+  .pagina-home [data-categoria] > .col:nth-child(4n) .cartao-video--hover .detalhes-cartao-video {
+    width: 115%;
+    margin-left: -15%;
+  }
+
+  /* A última linha pode crescer para as colunas vazias sem cobrir o card anterior. */
+  .pagina-home .cartao-video--linha-incompleta .botao-miniatura-video {
+    transform-origin: left bottom;
+  }
+
+  .pagina-home .cartao-video--linha-incompleta.cartao-video--hover .detalhes-cartao-video {
+    width: 115%;
+    margin-left: 0;
+  }
+}
+
+/* Linhas finais e aparelhos de toque deixam o painel ocupar o fluxo normal. */
+.pagina-home .cartao-video--ultima-linha .detalhes-cartao-video,
+.pagina-home .cartao-video--toque .detalhes-cartao-video {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  margin-left: 0;
+}
+
+.pagina-home .cartao-video--toque .botao-miniatura-video {
+  transform: none;
+}
+
+/* Títulos longos quebram naturalmente e não são cortados pelo painel. */
+.pagina-home .cartao-video--detalhes-visiveis .detalhes-cartao-video {
+  overflow-wrap: anywhere;
+}
+
+/* Respeita a preferência do sistema por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  .pagina-home .botao-miniatura-video,
+  .pagina-home .detalhes-cartao-video {
+    transition: none;
+  }
+
+  .pagina-home .cartao-video--hover .botao-miniatura-video {
+    transform: none;
+  }
+
+  .pagina-home .cartao-video--fechando {
+    z-index: 0;
+  }
+
+  .pagina-home .cartao-video--hover .detalhes-cartao-video {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .pagina-home [data-categoria] > .col:nth-child(4n + 1) .cartao-video--hover .detalhes-cartao-video {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .pagina-home [data-categoria] > .col:nth-child(4n) .cartao-video--hover .detalhes-cartao-video,
+  .pagina-home .cartao-video--linha-incompleta.cartao-video--hover .detalhes-cartao-video {
+    width: 100%;
+    margin-left: 0;
+  }
+}
