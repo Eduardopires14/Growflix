@@ -204,6 +204,11 @@
   font-size: 0.875rem;
 }
 
+/* A home usa o cinza observado nas referências do rodapé. */
+.pagina-home .rodape {
+  color: #757575;
+}
+
 .contato-rodape,
 .identificacao-rodape {
   color: inherit;
