@@ -418,6 +418,7 @@
   font-size: 0.9rem;
   line-height: 1.4;
   text-align: left;
+  cursor: pointer;
 }
 
 .pagina-home .botao-reproducao-video:disabled {
@@ -572,5 +573,74 @@
   .pagina-home .cartao-video--linha-incompleta.cartao-video--hover .detalhes-cartao-video {
     width: 100%;
     margin-left: 0;
+  }
+}
+
+/* O modal mantém a camada escura padrão do Bootstrap atrás do conteúdo transparente. */
+.pagina-home .modal-reproducao-home .modal-content {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.pagina-home .modal-reproducao-home .modal-header {
+  display: flex;
+  flex: 0 0 4.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  height: 4.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background-color: transparent;
+}
+
+.pagina-home .botao-fechar-modal {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pagina-home .botao-fechar-modal svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.pagina-home .botao-fechar-modal:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.pagina-home .modal-reproducao-home .modal-body.corpo-modal-video {
+  display: flex;
+  min-height: 0;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* A largura varia para manter o 21:9 dentro da altura útil após o cabeçalho. */
+.pagina-home .area-player-video {
+  flex: 0 1 auto;
+  width: min(100%, calc(233.333vh - 10.5rem));
+  width: min(100%, calc(233.333svh - 10.5rem));
+  max-width: 100%;
+}
+
+/* Em telas estreitas, o 16:9 melhora o espaço disponível para o player. */
+@media (max-width: 767.98px) {
+  .pagina-home .area-player-video {
+    --bs-aspect-ratio: 56.25%;
+    width: min(100%, calc(177.778vh - 8rem));
+    width: min(100%, calc(177.778svh - 8rem));
   }
 }

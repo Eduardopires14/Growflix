@@ -75,6 +75,7 @@
             <p class="small text-white fw-bold mb-2">PODCAST</p>
             <h1 class="display-1 text-white fw-bold mb-3">GROWCAST</h1>
             <button
+              id="botao-assistir-banner"
               class="btn btn-light fw-bold d-inline-flex align-items-center gap-2"
               type="button"
             >
@@ -213,6 +214,53 @@
         </div>
       </div>
     </main>
+
+    <!-- Modal reutilizável para reproduzir o vídeo selecionado futuramente. -->
+    <div
+      class="modal fade modal-reproducao-home"
+      id="modal-reproducao-video"
+      tabindex="-1"
+      aria-labelledby="titulo-modal-video"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="visually-hidden" id="titulo-modal-video">
+              Reprodução de vídeo
+            </h2>
+            <button
+              class="botao-fechar-modal"
+              type="button"
+              data-bs-dismiss="modal"
+              aria-label="Fechar vídeo"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M3 3L21 21M21 3L3 21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body corpo-modal-video">
+            <div
+              class="ratio ratio-21x9 area-player-video"
+              id="area-player-video"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="assets/libs/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
     <script src="js/meuJS.js"></script>

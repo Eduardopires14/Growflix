@@ -159,6 +159,148 @@ const VIDEOS = [
   },
 ];
 
+let controladorModalReproducao = null;
+
+/* Só permite focar elementos conectados, visíveis e fora de regiões inertes. */
+function elementoPodeReceberFoco(elemento) {
+  return (
+    elemento instanceof HTMLElement &&
+    elemento.isConnected &&
+    !elemento.disabled &&
+    !elemento.closest('[inert], [aria-hidden="true"]') &&
+    elemento.getClientRects().length > 0 &&
+    getComputedStyle(elemento).visibility !== "hidden"
+  );
+}
+
+/* Confirma se o navegador realmente moveu o foco para o elemento solicitado. */
+function focarElemento(elemento) {
+  if (!elementoPodeReceberFoco(elemento)) {
+    return false;
+  }
+
+  elemento.focus({ preventScroll: true });
+  return document.activeElement === elemento;
+}
+
+/* Cria um iframe acessível a partir dos dados do vídeo selecionado. */
+function criarIframeVideo(video) {
+  const iframe = document.createElement("iframe");
+  iframe.src = video.link;
+  iframe.title = video.title;
+  iframe.allow =
+    "accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+  return iframe;
+}
+
+/* Abre o único modal e guarda uma alternativa caso o controle de origem suma. */
+function abrirModalVideo(video, elementoOrigem) {
+  const controlador = controladorModalReproducao;
+
+  if (
+    !controlador ||
+    controlador.estado !== "fechado" ||
+    !VIDEOS.includes(video) ||
+    !(elementoOrigem instanceof HTMLElement)
+  ) {
+    return;
+  }
+
+  const cartaoOrigem = elementoOrigem.closest(".cartao-video");
+  controlador.elementoOrigem = elementoOrigem;
+  controlador.miniaturaOrigem = cartaoOrigem?.querySelector(
+    ".botao-miniatura-video",
+  ) || null;
+  controlador.videoAtual = video;
+  controlador.estado = "abrindo";
+
+  controlador.titulo.textContent = video.title;
+  controlador.areaPlayer.replaceChildren(criarIframeVideo(video));
+  controlador.instancia.show(elementoOrigem);
+}
+
+/* Prepara uma única instância Bootstrap e seus eventos de foco e encerramento. */
+function inicializarModalReproducao() {
+  if (controladorModalReproducao || !window.bootstrap?.Modal) {
+    return;
+  }
+
+  const elementoModal = document.getElementById("modal-reproducao-video");
+  const titulo = document.getElementById("titulo-modal-video");
+  const areaPlayer = document.getElementById("area-player-video");
+  const botaoFechar = elementoModal?.querySelector(".botao-fechar-modal");
+
+  if (!elementoModal || !titulo || !areaPlayer || !botaoFechar) {
+    return;
+  }
+
+  const controlador = {
+    elementoModal,
+    titulo,
+    areaPlayer,
+    botaoFechar,
+    tituloPadrao: titulo.textContent.trim(),
+    instancia: window.bootstrap.Modal.getOrCreateInstance(elementoModal, {
+      backdrop: "static",
+      keyboard: true,
+      focus: true,
+    }),
+    estado: "fechado",
+    videoAtual: null,
+    elementoOrigem: null,
+    miniaturaOrigem: null,
+  };
+
+  controladorModalReproducao = controlador;
+
+  elementoModal.addEventListener("shown.bs.modal", () => {
+    controlador.estado = "aberto";
+    controlador.botaoFechar.focus();
+  });
+
+  elementoModal.addEventListener("hide.bs.modal", () => {
+    controlador.estado = "fechando";
+    const iframe = controlador.areaPlayer.querySelector("iframe");
+
+    if (iframe) {
+      iframe.src = "about:blank";
+    }
+  });
+
+  elementoModal.addEventListener("hidden.bs.modal", () => {
+    controlador.areaPlayer.replaceChildren();
+    controlador.titulo.textContent = controlador.tituloPadrao;
+
+    const elementoOrigem = controlador.elementoOrigem;
+    const miniaturaOrigem = controlador.miniaturaOrigem;
+
+    controlador.estado = "fechado";
+    controlador.videoAtual = null;
+    controlador.elementoOrigem = null;
+    controlador.miniaturaOrigem = null;
+
+    if (!focarElemento(elementoOrigem)) {
+      focarElemento(miniaturaOrigem);
+    }
+  });
+
+  const botaoBanner = document.getElementById("botao-assistir-banner");
+  const identificadorVideoBanner = "7OWT3lfHYvE";
+  const videoBanner = VIDEOS.find((video) => {
+    const caminhoVideo = new URL(video.link, document.baseURI).pathname;
+    return caminhoVideo.endsWith(`/${identificadorVideoBanner}`);
+  });
+
+  if (botaoBanner && videoBanner) {
+    botaoBanner.addEventListener("click", () => {
+      abrirModalVideo(videoBanner, botaoBanner);
+    });
+  }
+}
+
 /* Atualiza a classe visual e o estado acessível do painel de detalhes. */
 function atualizarDetalhesVideo(cartaoVideo) {
   const botaoMiniatura = cartaoVideo.querySelector(".botao-miniatura-video");
@@ -241,11 +383,14 @@ function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
   const botaoReproducao = document.createElement("button");
   botaoReproducao.classList.add("botao-reproducao-video");
   botaoReproducao.type = "button";
-  botaoReproducao.disabled = true;
+  botaoReproducao.disabled = false;
   botaoReproducao.setAttribute(
     "aria-label",
     `Reproduzir vídeo: ${video.title}`,
   );
+  botaoReproducao.addEventListener("click", () => {
+    abrirModalVideo(video, botaoReproducao);
+  });
 
   const iconeReproducao = document.createElementNS(
     "http://www.w3.org/2000/svg",
@@ -428,3 +573,4 @@ function renderizarVideos() {
 
 /* Na index.html não existem contêineres do catálogo, então nada é inserido. */
 renderizarVideos();
+inicializarModalReproducao();
