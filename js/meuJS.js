@@ -214,7 +214,6 @@ function abrirModalVideo(video, elementoOrigem) {
   controlador.miniaturaOrigem = cartaoOrigem?.querySelector(
     ".botao-miniatura-video",
   ) || null;
-  controlador.videoAtual = video;
   controlador.estado = "abrindo";
 
   controlador.titulo.textContent = video.title;
@@ -238,7 +237,6 @@ function inicializarModalReproducao() {
   }
 
   const controlador = {
-    elementoModal,
     titulo,
     areaPlayer,
     botaoFechar,
@@ -249,7 +247,6 @@ function inicializarModalReproducao() {
       focus: true,
     }),
     estado: "fechado",
-    videoAtual: null,
     elementoOrigem: null,
     miniaturaOrigem: null,
   };
@@ -278,7 +275,6 @@ function inicializarModalReproducao() {
     const miniaturaOrigem = controlador.miniaturaOrigem;
 
     controlador.estado = "fechado";
-    controlador.videoAtual = null;
     controlador.elementoOrigem = null;
     controlador.miniaturaOrigem = null;
 
@@ -383,7 +379,6 @@ function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
   const botaoReproducao = document.createElement("button");
   botaoReproducao.classList.add("botao-reproducao-video");
   botaoReproducao.type = "button";
-  botaoReproducao.disabled = false;
   botaoReproducao.setAttribute(
     "aria-label",
     `Reproduzir vídeo: ${video.title}`,
