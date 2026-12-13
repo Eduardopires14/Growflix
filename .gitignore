@@ -1,0 +1,21 @@
+# Configurações locais de editores
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.swp
+
+# Arquivos de log
+*.log
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
