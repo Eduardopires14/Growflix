@@ -482,7 +482,7 @@
     transform: scale(1.15);
   }
 
-  .pagina-home .cartao-video:not(.cartao-video--ultima-linha) .detalhes-cartao-video {
+  .pagina-home .cartao-video:not(.cartao-video--ultima-linha):not(.cartao-video--toque) .detalhes-cartao-video {
     position: absolute;
     top: 100%;
     left: 0;
