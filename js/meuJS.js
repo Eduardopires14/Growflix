@@ -416,7 +416,12 @@ function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
   cartaoVideo.appendChild(painelDetalhes);
   artigoVideo.appendChild(cartaoVideo);
 
+  // Guarda a origem do pointerdown até o click correspondente.
+  let toquePendente = false;
+
   botaoMiniatura.addEventListener("pointerdown", (evento) => {
+    toquePendente = evento.pointerType === "touch";
+
     if (evento.pointerType === "touch") {
       cartaoVideo.classList.remove(
         "cartao-video--hover",
@@ -436,15 +441,21 @@ function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
     }
   });
 
+  botaoMiniatura.addEventListener("pointercancel", () => {
+    toquePendente = false;
+  });
+
   botaoMiniatura.addEventListener("click", (evento) => {
+    const toqueDaAtivacao = toquePendente;
+    toquePendente = false;
+
     const cliqueDeTeclado = evento.detail === 0 && evento.pointerType !== "touch";
     const cliqueDeToque =
       !cliqueDeTeclado &&
-      (evento.pointerType === "touch" ||
-        cartaoVideo.classList.contains("cartao-video--toque"));
+      (evento.pointerType === "touch" || toqueDaAtivacao);
 
     if (
-      evento.pointerType === "mouse" ||
+      (evento.pointerType === "mouse" && !toqueDaAtivacao && !cliqueDeTeclado) ||
       (!cliqueDeTeclado && !cliqueDeToque)
     ) {
       return;
@@ -452,6 +463,9 @@ function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
 
     const detalhesEstaoVisiveis = cartaoVideo.classList.contains(
       "cartao-video--detalhes-visiveis",
+    );
+    const detalhesEstaoAbertos = cartaoVideo.classList.contains(
+      "cartao-video--aberto",
     );
     const estavaEmHover = cartaoVideo.classList.contains("cartao-video--hover");
 
@@ -469,7 +483,7 @@ function criarCartaoVideo(video, indiceVideo, ultimaLinha, linhaIncompleta) {
 
     cartaoVideo.classList.toggle(
       "cartao-video--aberto",
-      !detalhesEstaoVisiveis,
+      cliqueDeToque ? !detalhesEstaoAbertos : !detalhesEstaoVisiveis,
     );
     if (
       cliqueDeTeclado &&
